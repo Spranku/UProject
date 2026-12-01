@@ -13,6 +13,8 @@ public class MusicPlayer : MonoBehaviour
     [SerializeField]
     private Button nextButton;
     [SerializeField]
+    private Button exitButton;
+    [SerializeField]
     private Text textMusicName;
     [SerializeField]
     private Slider sliderVolume;
@@ -42,6 +44,7 @@ public class MusicPlayer : MonoBehaviour
         if (backButton) backButton.onClick.AddListener(OnBackButtonPressed);
         if (pausePlayButton) pausePlayButton.onClick.AddListener(OnPausePlayButtonPressed);
         if (nextButton) nextButton.onClick.AddListener(OnNextButtonPressed);
+        if (exitButton) exitButton.onClick.AddListener(OnExitButtonPressed);
 
         /* Volume setings */
         if (sliderVolume)
@@ -101,6 +104,11 @@ public class MusicPlayer : MonoBehaviour
     public void OnBackButtonPressed()
     {
         PlayTrack(currentIndex - 1);
+    }
+
+    public void OnExitButtonPressed()
+    {
+        Application.Quit();
     }
 
     public void OnPausePlayButtonPressed()
